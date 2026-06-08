@@ -1,0 +1,6 @@
+uploads/*
+!uploads/.htaccess
+signed/*
+!signed/.htaccess
+.DS_Store
+*.log
