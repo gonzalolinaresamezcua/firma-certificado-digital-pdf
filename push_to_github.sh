@@ -5,6 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+GIT="git -c safe.directory=$(pwd)"
 GITHUB_USER="gonzalolinaresamezcua"
 REPO_NAME="firma-certificado-digital-pdf"
 REPO_DESC="FIRMA Certificado digital PDF"
@@ -18,12 +19,12 @@ if [[ -z "${GITHUB_TOKEN:-}" ]]; then
   exit 1
 fi
 
-if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  git init -b main
-  git add .
+if ! $GIT rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  $GIT init -b main
+  $GIT add .
   GIT_AUTHOR_NAME="${GITHUB_USER}" GIT_AUTHOR_EMAIL="${GITHUB_USER}@users.noreply.github.com" \
   GIT_COMMITTER_NAME="${GITHUB_USER}" GIT_COMMITTER_EMAIL="${GITHUB_USER}@users.noreply.github.com" \
-    git commit -m "$(cat <<'EOF'
+    $GIT commit -m "$(cat <<'EOF'
 Añadir aplicación web para firmar PDF con AutoFirma.
 
 Permite subir un PDF, seleccionar la zona de firma visible y firmarlo con certificado digital de Windows.
@@ -43,10 +44,10 @@ if [[ "${HTTP_CODE}" != "201" && "${HTTP_CODE}" != "422" ]]; then
   exit 1
 fi
 
-git remote remove origin 2>/dev/null || true
-git remote add origin "https://${GITHUB_TOKEN}@github.com/${GITHUB_USER}/${REPO_NAME}.git"
-git push -u origin main
-git remote set-url origin "${REMOTE_URL}"
+$GIT remote remove origin 2>/dev/null || true
+$GIT remote add origin "https://${GITHUB_TOKEN}@github.com/${GITHUB_USER}/${REPO_NAME}.git"
+$GIT push -u origin main
+$GIT remote set-url origin "${REMOTE_URL}"
 
 echo ""
 echo "Repositorio creado y código subido:"
